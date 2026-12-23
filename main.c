@@ -1,27 +1,31 @@
 #include <stdio.h> 
 
-int moi (int nb_jours){
+int calendrier (int anne){
 	const char *jours[7] = {"lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"}; 
 	// creation d'une liste pour les jour de la semaine pour sa utilise un tableau de chaine de charactére
-	const char *moi[12] = {"janvier","fevrier","mars","avrile","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"};
+	const char *mois[12] = {"janvier","fevrier","mars","avrile","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"};
+	int jours_mois[12] = {31, 28, 31, 30, 31, 30,31, 31, 30, 31, 30, 31};
 	//creation des diferent moi
-	for(int anne = 1977; anne < 2078; anne++){
-		printf("anne :%d\n",anne +1);
-		for(int mois = 0;mois < 12; mois++){
-			printf("moi %d :%s\n",mois+1,moi[mois%12]);
-			for(int jour =0;jour < nb_jours;jour++){
-				printf("jour %2d : %s\n", jour +1, jours[jour %7]);
-				if ((jour +1 )%7 == 0){
-					printf("_______________\n");
-				}
-			}
+	for(int m = 0;m < 12; m++){
+		printf("\n%s %d\n",mois[m],anne);
+		for(int j =0;j < 7;j++){
+			printf("%s", jours[j]);
 		}
+		printf("\n");
+        for (int j = 1; j <= jours_mois[m]; j++) {
+            printf("%3d ", j);
+
+            if (j % 7 == 0) {
+                printf("\n");
+            }
+        }
+		printf("\n");		
 	}
 }
 
 
 int main(){
-	moi(30);
+	calendrier(2023);
 	return 0;
 
 }
